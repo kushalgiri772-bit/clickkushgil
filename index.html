@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle, #1b1f3b, #0f172a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* MAIN CONTAINER */
+.container {
+    text-align: center;
+    background: rgba(255,255,255,0.92);
+    padding: 45px 55px;
+    border-radius: 30px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.4);
+    animation: fadeIn 2s ease;
+}
+
+/* TEDDIES */
+.teddies {
+    font-size: 110px;
+    animation: zoomIn 2.5s ease forwards;
+    margin-bottom: 20px;
+}
+
+/* QUESTION */
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 25px;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+button {
+    padding: 14px 38px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+#no {
+    background: #6c757d;
+    color: white;
+    position: relative;
+}
+
+/* FINAL SCREEN */
+.final {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(to bottom, #0f172a, #1e293b);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 2s;
+    text-align: center;
+    padding: 40px;
+}
+
+/* BIG HEART */
+.heart {
+    font-size: 190px;
+    animation: heartBeat 1.3s infinite, glow 2s infinite alternate;
+    margin-bottom: 35px;
+}
+
+/* LOVE TEXT */
+.love-text {
+    font-size: 19px;
+    line-height: 1.75;
+    max-width: 760px;
+    background: linear-gradient(90deg, #dbeafe, #f0abfc, #fecdd3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textGlow 3s ease-in-out infinite alternate, fadeUp 2s ease;
+}
+
+.love-text b {
+    font-size: 20px;
+    background: linear-gradient(90deg, #ffffff, #ffd6e0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ANIMATIONS */
+@keyframes zoomIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 25px #ff4d6d); }
+    to { filter: drop-shadow(0 0 55px #f472b6); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes textGlow {
+    from { text-shadow: 0 0 10px rgba(255,255,255,0.15); }
+    to { text-shadow: 0 0 28px rgba(255,182,193,0.6); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div class="container" id="main">
+    <div class="teddies">🧸💋🧸</div>
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClicked()">Yes 💕</button>
+        <button id="no" onmouseover="moveNo()">No 💔</button>
+    </div>
+</div>
+
+<script>
+function moveNo() {
+    const no = document.getElementById("no");
+    no.style.position = "absolute";
+    no.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    no.style.top = Math.random() * (window.innerHeight - 60) + "px";
+}
+
+function yesClicked() {
+    document.body.innerHTML = `
+        <div class="final">
+            <div class="heart">❤️</div>
+            <p class="love-text">
+                Mero pyaro manxe, yo kei lines tmro lagi…  
+                I don’t know timilai kasto lagcha, how are you feeling but..... 😊💋<br><br>
+
+                I will keep loving you  
+                even if you don’t love me,  
+                even if you don’t choose me
+                I will always choose you,  
+                I’ll always keep my voice soft,  
+                just to protect your smile.<br><br>
+
+                Mero mutu ko tukra, this guy loves you endlessly  
+                and will never leave you till the last breath. 💕<br><br>
+
+                Loving you isn’t a choice  
+                it’s something my heart does naturally,  
+                silently, forever.<br><br>
+
+                If I could choose one soul  
+                in every lifetime, every universe,  
+                <b>it would always be you.</b> 💖
+            </p>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
